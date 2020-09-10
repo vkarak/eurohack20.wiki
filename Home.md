@@ -1,0 +1,3 @@
+Welcome to the Eurohack20 wiki!
+
+This page contains material for the Eurohack20 GPU Hackathon, held online from Sep. 21 to Sep. 20, 2020. The goal of the GPU Hackathon is to provide application development teams a conducive environment to jump-start development of accelerator-capable versions of their applications by providing access to the best mentors from the GPU community from supercomputing centers, vendors and universities.
