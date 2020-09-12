@@ -1,4 +1,4 @@
-# Programming Environment for EuroHack19
+# Programming Environment for EuroHack20
 
 To get your account, please contact Vasileios Karakasis either through e-mail or on Slack.
 
