@@ -1,0 +1,72 @@
+Several performance analysis tools are available on Piz Daint. This section
+should help you getting started. Feel free to contact us on
+[Slack](https://cscshack2020.slack.com/archives/C018AQT7CUR) for more
+information.
+
+[//]: # (This is a comment nsight)
+
+<details><summary>Nvidia nsight</summary>
+<p>
+
+* Nsight™ [Systems](https://developer.nvidia.com/nsight-systems) is NVIDIA®
+  system-wide performance analysis tool. It is installed on Piz Daint.
+* Nsight™ [Compute](https://developer.nvidia.com/nsight-compute) is not supported
+on Piz Daint Pascal P100 gpus.
+
+To use nsight systems on _Piz Daint_, load the modulefiles:
+
+```c
+module load daint-gpu
+module load nvidia-nsight-systems
+
+> nsys -v
+    NVIDIA Nsight Systems version 2020.3.1.72-e5b8014
+```
+
+To improve your user experience, we recommend to install the
+[client](https://developer.nvidia.com/gameworksdownload#?dn=nsight-systems-2020-3)
+on your laptop. After transferring the files created by the tool to your
+laptop, open them in the client to get a graphical report:
+
+![nsys on Piz Daint](img/nsys.gif)
+
+You may find useful the following compile/run scripts: \
+`/scratch/snx3000/piccinal/PrgEnv-gnu/sphexa_nsyscuda_sqpatch_002mpi_001omp_40n_3steps/*.sh
+`
+
+</p>
+</details>
+
+[//]: # (This is a comment NVPROF)
+
+<details><summary>Nvidia nvvp/nvprof</summary>
+<p>
+
+* [NVVP](https://developer.nvidia.com/nvidia-visual-profiler) is NVIDIA® visual
+  profiler. It uses [nvprof](https://docs.nvidia.com/cuda/profiler-users-guide/index.html#profiling-modes)
+  to collect performance data on GPUs.
+
+To use nvprof on _Piz Daint_, load the modulefiles:
+
+```c
+module load daint-gpu
+module load craype-accel-nvidia60
+
+> nvprof -V
+    Release version 10.2.89 (21)
+```
+
+To improve your user experience, we recommend to install the nvvp on your
+laptop: either use `sudo apt install nvidia-visual-profiler` or download it
+[here](https://developer.nvidia.com/nvidia-hpc-sdk-download). After
+transferring the files created by the tool to your laptop, open them in the
+nvvp client to get a graphical report:
+
+![nvvp1 on Piz Daint](img/nvvp_1.gif)
+
+Kernel Guided Analysis is available too:
+
+![nvvp2 on Piz Daint](img/nvvp_2.gif)
+
+You may find useful the following compile/run scripts: \
+`/scratch/snx3000tds/piccinal/PrgEnv-gnu/sphexa_nvprofcuda_sqpatch_002mpi_001omp_40n_3steps/*.sh`

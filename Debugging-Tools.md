@@ -45,11 +45,12 @@ module load ddt
     Version: 20.1.1
 ```
 
-To improve your debugging experience, we recommend to install the DDT client on your laptop. Have a look at our documentation: 
+To improve your debugging experience, we recommend to install the DDT client on
+your laptop. Have a look at our documentation: 
 
 * [user.cscs.ch/computing/analysis/ddt/](https://user.cscs.ch/computing/analysis/ddt/)
 
-You may find useful this example directory: \
+You may find useful the following compile/run scripts: \
 `/scratch/snx3000/piccinal/PrgEnv-gnu/sphexa_cudaddt_sqpatch_001mpi_001omp_30n_0steps/*.sh`
 
 </p>
