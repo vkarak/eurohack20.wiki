@@ -229,3 +229,56 @@ export MPICH_RDMA_ENABLED_CUDA=1
 
 - It is strongly advisable to have a look at our [User Portal](https://user.cscs.ch/),
 which has more details and up to date information on how to "use" Piz Daint.
+
+### VNC session
+
+X11 forwarding (`ssh -X`) allows to display graphical applications from Piz Daint but may sometimes be unusable over slow internet connections. After having succesfully configured ssh, VNC may be used as an alternative but it requires a few extra configuration steps:
+
+> Configure ssh access to Piz Daint: create the `$HOME/.ssh/config` file on your laptop with the following content:
+
+```
+Host *
+  ServerAliveInterval 60
+
+Host daint*
+    HostName daint.cscs.ch
+    ProxyJump YOUR_DAINT_USERNAME@ela.cscs.ch
+```
+
+> Configure a window manager for VNC: create the `$HOME/my_xstartup` file on Piz Daint:
+
+```
+xsetroot -solid grey
+xterm &
+icewmbg & 
+icewm-session-lite & 
+```
+
+> Start the VNC server on Piz Daint:
+
+```
+vncserver \
+    -geometry 1920x1080 \
+    -xstartup $HOME/my_xstartup
+
+New 'daint105:2 (piccinal)' desktop is daint105:2
+```
+
+Notice the server number (:`2` in this example). Use this client number here:
+
+> Create a ssh tunnel on your laptop:
+```
+ssh -l DAINT_USERNAME_HERE \
+ -f -C -L 5902:daint105:5902 \
+ daint105.cscs.ch sleep 30
+```
+
+Replace DAINT_USERNAME_HERE with your username for the hackaton and update the client number (:590`2` in this example).
+
+> Start the vnc client viewer on your laptop:
+
+```
+vncviewer localhost:2
+```
+
+If any of the step fails, feel free to contact us or look at the [documentation](https://user.cscs.ch/access/faq/#direct-access-to-the-computing-systems-from-local-clients).
