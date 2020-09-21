@@ -4,8 +4,8 @@ To get your account, please contact Vasileios Karakasis either through e-mail or
 on Slack.
 
 ## Accessing CSCS systems - the front end node Ela
-If you already have an account on Piz Daint, you can use this throughout the
-hackathon week.
+If you already have a production account on Piz Daint, you can use it
+throughout the hackathon week (without using the --reservation=eurohack flag).
 
 If you do not have an account, you will be given a temporary account with a
 username of the form `hckXX` (for some number `XX`) and a password. The account
