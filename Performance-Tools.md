@@ -117,7 +117,7 @@ srun ./tool.sh
 * deviceQuery:
 ![deviceQuery](img/deviceQuery.png)
 * nvaccelinfo:
-![nvaccelinfo](img/img/nvaccelinfo.png)
+![nvaccelinfo](img/nvaccelinfo.png)
 
 </p>
 </details>
