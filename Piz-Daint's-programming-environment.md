@@ -121,6 +121,8 @@ following module:
 module load craype-accel-nvidia60
 ```
 
+> NOTE: If you compile your CUDA code with `cudatoolkit` or `craype-accel-nvidia60` and the PGI compiler, please `export CUDA_HOME=$CUDATOOLKIT_HOME` before invoking the compiler.
+
 ## Running your code
 In order to run your code you will need to get an allocation of processors from
 the batch system. The mentors will help you generate batch submission scripts.
