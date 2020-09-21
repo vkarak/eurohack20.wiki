@@ -69,4 +69,37 @@ Kernel Guided Analysis is available too:
 ![nvvp2 on Piz Daint](img/nvvp_2.gif)
 
 You may find useful the following compile/run scripts: \
-`/scratch/snx3000tds/piccinal/PrgEnv-gnu/sphexa_nvprofcuda_sqpatch_002mpi_001omp_40n_3steps/*.sh`
+`/scratch/snx3000/piccinal/PrgEnv-gnu/sphexa_nvprofcuda_sqpatch_002mpi_001omp_40n_3steps/*.sh`
+
+</p>
+</details>
+
+[//]: # (This is a comment PGI_ACC)
+
+<details><summary>PGI_ACC_TIME/PGI_ACC_NOTIFY (OpenACC)</summary>
+<p>
+
+* If you set the environment variable `PGI_ACC_TIME` to 1, the runtime will
+summarize the time taken for data movement between the host and GPU, and
+computation on the GPU.
+* If you set the environment variable `PGI_ACC_NOTIFY`, the runtime will write
+out a line for each kernel launch and/or data movement. When set to an
+integer value, the value, is used as a bit mask to print information about
+kernel launches (value 1), data transfers (value 2), region entry/exit (value
+4), wait operations or synchronizations with the device (value 8), and device
+memory allocates and deallocates (value 16).
+* If you need to separate the performance data into 1 file per mpi rank, you
+may want to use a wrapper script:
+
+> cat tool.sh
+
+```bash
+#!/bin/bash
+export PGI_ACC_TIME=1
+./myexe $@ 2> `hostname`.$SLURM_NODEID.$SLURM_PROCID.rpt
+```
+and run your executable with:
+```
+chmod u+x tool.sh
+srun ./tool.sh
+```
