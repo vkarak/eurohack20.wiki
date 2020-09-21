@@ -225,6 +225,8 @@ variable in your run script:
 export MPICH_RDMA_ENABLED_CUDA=1
 ```
 
+> NOTE: The current Cray MPI implementation seems to have a problem with RDMA after the recent upgrade. The case is followed by the vendor. In case you see a segmentation fault, please contact us at the #cluster_support_piz_daint channel.
+
 # Further resources
 
 - It is strongly advisable to have a look at our [User Portal](https://user.cscs.ch/),
