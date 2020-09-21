@@ -103,3 +103,21 @@ and run your executable with:
 chmod u+x tool.sh
 srun ./tool.sh
 ```
+</p>
+</details>
+
+[//]: # (This is a comment P100/V100)
+
+<details><summary>P100/V100</summary>
+<p>
+
+* Piz Daint is CSCS Cray XC systems. Eacn comput node has 1 Pascal NVIDIA gpu.
+* OpenACC compilers:
+![OpenACC](img/compilers.png)
+* deviceQuery:
+![deviceQuery](img/deviceQuery.png)
+* nvaccelinfo:
+![nvaccelinfo](img/img/nvaccelinfo.png)
+
+</p>
+</details>
